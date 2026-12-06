@@ -1,0 +1,18 @@
+.bars {
+  --step: calc(100 * var(--u) / 16);
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--step) - 3 * var(--u));
+  width: calc(100 * var(--u));
+  height: calc(20 * var(--u));
+  flex: none;
+}
+.bars i {
+  display: block;
+  width: calc(3 * var(--u));
+  background: var(--menu-normal);
+  box-shadow: calc(2 * var(--u)) calc(2 * var(--u)) 0 rgb(0 0 0 / 0.78);
+}
+.bars i.is-on {
+  background: var(--menu-selected);
+}

@@ -1,0 +1,49 @@
+.dl {
+  margin: calc(24 * var(--u)) 0 calc(16 * var(--u)) calc(40 * var(--u));
+}
+
+.dl__logo {
+  width: min(calc(150 * var(--u)), 50vw);
+  height: auto;
+  margin-bottom: calc(10 * var(--u));
+}
+
+.dl__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9em, 1fr));
+  gap: 0.6em 1.5em;
+  margin: 0 0 1.2em;
+}
+.dl__facts dt {
+  color: var(--menu-normal);
+  font: 400 0.8em/1.3 var(--font-menu);
+  text-transform: uppercase;
+}
+.dl__facts dd {
+  margin: 0;
+}
+.dl__hash {
+  grid-column: 1 / -1;
+}
+.dl__hash code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.dl__needs {
+  margin: 0 0 1em;
+  padding-left: 1.2em;
+}
+.dl__needs li {
+  margin-bottom: 0.4em;
+}
+
+.dl__note {
+  color: var(--menu-selected);
+}
+
+@media (max-width: 640px) {
+  .dl {
+    margin-left: 0;
+  }
+}

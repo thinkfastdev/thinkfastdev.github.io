@@ -1,0 +1,21 @@
+.facts {
+  margin: calc(20 * var(--u)) 0 0;
+}
+
+.facts__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2em 1.5em;
+  padding: 0.35em 0;
+}
+.facts__row dt {
+  color: var(--menu-gray);
+  font: 400 max(13px, calc(9.2 * var(--u))) / 1.6 var(--font-menu);
+  text-transform: uppercase;
+}
+.facts__row dd {
+  margin: 0;
+  color: var(--menu-selected);
+  text-align: right;
+}

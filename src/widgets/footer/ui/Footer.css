@@ -1,0 +1,30 @@
+.footer {
+  padding: calc(20 * var(--u)) var(--gutter-r) calc(20 * var(--u) + env(safe-area-inset-bottom)) var(--gutter);
+  color: var(--menu-dim);
+  font-size: max(14px, calc(7.5 * var(--u)));
+  line-height: 1.4;
+}
+
+.footer p {
+  max-width: 80ch;
+  margin: 0 0 0.4em;
+}
+
+.footer__disclaimer {
+  color: var(--menu-gray);
+}
+
+.footer a {
+  color: inherit;
+}
+
+.footer__nowrap {
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .footer a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+}

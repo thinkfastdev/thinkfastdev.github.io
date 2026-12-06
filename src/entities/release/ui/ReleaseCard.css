@@ -1,0 +1,31 @@
+.release {
+  padding: calc(4 * var(--u)) 0 calc(12 * var(--u)) calc(40 * var(--u));
+}
+
+.release__note {
+  color: var(--menu-selected);
+}
+
+.release__items {
+  columns: 2 16em;
+  column-gap: 2em;
+  margin: 0 0 0.6em;
+  padding-left: 1.2em;
+}
+.release__items li {
+  break-inside: avoid;
+  margin-bottom: 0.25em;
+}
+.release__items--text {
+  columns: auto;
+  margin-bottom: 1em;
+}
+.release strong {
+  color: var(--menu-selected);
+  font-weight: inherit;
+}
+
+.release__link {
+  justify-content: flex-start;
+  width: auto;
+}

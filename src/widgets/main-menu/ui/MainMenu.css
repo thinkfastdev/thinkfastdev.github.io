@@ -1,0 +1,12 @@
+.main__logo {
+  width: min(calc(200 * var(--u)), 58vw);
+  height: auto;
+}
+
+.main .screen__body {
+  padding-top: calc(79 * var(--u));
+}
+
+.main__lang {
+  margin-top: calc(24 * var(--u));
+}

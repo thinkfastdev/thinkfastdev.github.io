@@ -1,0 +1,17 @@
+.helper {
+  position: fixed;
+  z-index: 20;
+  right: calc(30 * var(--u));
+  bottom: calc(10 * var(--u));
+  margin: 0;
+  color: #fff;
+  font: 400 calc(9.2 * var(--u)) / 1 var(--font-menu);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+@media (hover: none), (max-width: 900px) {
+  .helper {
+    display: none;
+  }
+}

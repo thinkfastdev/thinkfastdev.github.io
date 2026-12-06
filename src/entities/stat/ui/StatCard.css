@@ -1,0 +1,39 @@
+.stat__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0 0 0.5em;
+  color: var(--menu-gray);
+  font: 400 max(14px, calc(11 * var(--u))) / 1.2 var(--font-menu);
+  text-transform: uppercase;
+}
+
+.stat__icon {
+  width: max(24px, calc(20 * var(--u)));
+  height: auto;
+  flex: none;
+}
+
+.stat__text {
+  margin-bottom: 0.5em;
+}
+
+.stat__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  margin: 0;
+}
+
+.stat__label {
+  color: var(--menu-normal);
+  font: 400 0.8em/1.3 var(--font-menu);
+  text-transform: uppercase;
+}
+
+.stat__value {
+  color: var(--menu-selected);
+  font-family: var(--font-menu);
+  text-transform: uppercase;
+}

@@ -1,0 +1,7 @@
+.slots__slot {
+  font-size: max(14px, calc(14.6 * var(--u)));
+}
+
+.slots__more {
+  margin-top: calc(10 * var(--u));
+}

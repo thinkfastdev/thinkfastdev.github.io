@@ -1,88 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yağız Efe Yıldırım (thinkfast) — Main Menu</title>
-  <meta name="description" content="Yağız Efe Yıldırım (thinkfast / thinkfastdev) — Software engineer, AI researcher (NUS, CERN CMS, DeepMind, Valve HLX), and former professional Counter-Strike player based in İstanbul.">
-  <meta property="og:title" content="Yağız Efe Yıldırım (thinkfast / thinkfastdev)">
-  <meta property="og:description" content="Systems engineering, high-energy physics computing, gameplay AI, and esports dossier — GTA: San Andreas pause-menu inspired portfolio.">
-  <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='%230a1018' stroke='%23accbf1' stroke-width='3'/%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23accbf1' font-family='Georgia, serif' font-weight='700' font-size='38'%3Et%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Pirata+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-  <header>
-    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
-  </header>
-
-  <!-- GTA-SA Inspired Loading Splash Overlay -->
-  <div id="splash" class="splash" role="region" aria-label="Loading screen">
-    <img id="splash-art" class="splash__art" src="" alt="" width="600" height="400" fetchpriority="high">
-    <div class="splash__top">
-      <p class="splash__logo edge">thinkfast</p>
-      <p class="splash__tag edge">YAĞIZ EFE YILDIRIM // THINKFASTDEV</p>
-    </div>
-    <div class="splash__center">
-      <div class="splash__tip">
-        <p id="splash-tip-label" class="splash__tip-title edge">TIP</p>
-        <p id="splash-tip-body" class="splash__tip-body"></p>
-      </div>
-    </div>
-    <div class="splash__bottom">
-      <div class="splash__bar-wrap">
-        <span id="splash-bar-label" class="splash__bar-label edge">LOADING DOSSIER...</span>
-        <div class="splash__bar" aria-hidden="true">
-          <span id="splash-bar-fill" class="splash__bar-fill"></span>
-        </div>
-      </div>
-      <button type="button" id="splash-press" class="splash__press edge">PRESS ANY KEY OR CLICK TO CONTINUE</button>
-    </div>
-  </div>
-
-  <!-- Mission Passed Overlay -->
-  <div id="mission-passed" class="passed" role="status" aria-live="polite" hidden>
-    <div>
-      <p id="passed-title" class="passed__title edge"></p>
-      <p id="passed-sub" class="passed__sub edge"></p>
-    </div>
-  </div>
-
-  <!-- Primary SPA Screen Container -->
-  <main id="main-content" class="app-shell"></main>
-
-  <!-- Context-sensitive Bottom-Right HUD Prompt -->
-  <aside id="hud-helper" class="helper edge" aria-hidden="true">CLICK LMB / RETURN - SELECT</aside>
-
-  <!-- Persistent Attribution & Info Footer -->
-  <footer id="site-footer" class="footer edge"></footer>
-
-  <!-- Native Modal Lightbox Dialog for Project Details -->
-  <dialog id="project-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
-    <img id="lightbox-img" class="lightbox__media" src="" alt="" width="640" height="360">
-    <div class="lightbox__content">
-      <div class="lightbox__top">
-        <h1 id="lightbox-title" class="lightbox__title edge">Project</h1>
-        <span id="lightbox-count" class="lightbox__count">1 / 8</span>
-      </div>
-      <p id="lightbox-sub" class="lightbox__sub"></p>
-      <p id="lightbox-summary"></p>
-      <ul id="lightbox-details"></ul>
-      <div id="lightbox-tags" class="lightbox__tags"></div>
-      <p id="lightbox-link-wrap"></p>
-    </div>
-    <div class="lightbox__bar">
-      <button type="button" id="lightbox-prev" class="mi mi--small"><span class="mi__label" id="lightbox-prev-label">PREVIOUS</span></button>
-      <form method="dialog">
-        <button value="close" id="lightbox-close" class="mi mi--small" autofocus><span class="mi__label" id="lightbox-close-label">CLOSE</span></button>
-      </form>
-      <button type="button" id="lightbox-next" class="mi mi--small"><span class="mi__label" id="lightbox-next-label">NEXT</span></button>
-    </div>
-  </dialog>
-
-  <script type="module" src="assets/js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/img/logo.webp" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/index.tsx"></script>
+  </body>
 </html>

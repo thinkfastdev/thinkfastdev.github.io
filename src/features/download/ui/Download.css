@@ -1,0 +1,41 @@
+.passed {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.passed__box {
+  padding-inline: 16px;
+  text-align: center;
+  animation: passed 0.36s linear 4.14s forwards;
+}
+
+.passed__title {
+  --e: calc(2 * var(--u));
+  margin: 0;
+  color: var(--gold);
+  font: 400 clamp(34px, calc(44.4 * var(--u)), 120px) / 1 var(--font-price);
+  text-transform: uppercase;
+}
+
+.passed__text,
+.passed__respect {
+  --e: calc(2 * var(--u));
+  margin: 0.3em 0 0;
+  color: #fff;
+  font: 400 clamp(22px, calc(26 * var(--u)), 70px) / 1 var(--font-price);
+  text-transform: uppercase;
+}
+
+.passed__respect {
+  font-size: clamp(16px, calc(16 * var(--u)), 44px);
+}
+
+@keyframes passed {
+  to {
+    opacity: 0;
+  }
+}

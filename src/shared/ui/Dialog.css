@@ -1,0 +1,11 @@
+.dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--menu-gray);
+  max-width: none;
+  max-height: none;
+}
+.dialog::backdrop {
+  background: #000;
+}

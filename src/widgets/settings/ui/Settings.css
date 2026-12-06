@@ -1,0 +1,8 @@
+.settings .screen__body {
+  padding-top: max(calc(49 * var(--u)), calc(min(calc(256 * var(--u)), 62vw) - 73 * var(--u)));
+}
+
+.settings__list {
+  max-width: calc(560 * var(--u));
+  margin-inline: auto;
+}

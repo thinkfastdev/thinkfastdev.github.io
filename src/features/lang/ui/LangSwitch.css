@@ -1,0 +1,14 @@
+.lang-switch {
+  display: flex;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+}
+
+.lang-switch__item {
+  width: auto;
+  min-width: calc(48 * var(--u));
+  padding-inline: calc(8 * var(--u));
+}
+.lang-switch__item[aria-pressed='true']:not(:focus) {
+  color: var(--menu-gray);
+}

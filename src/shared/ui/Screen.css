@@ -1,0 +1,61 @@
+.screen {
+  position: relative;
+  min-height: 100svh;
+  padding-bottom: calc(30 * var(--u));
+  overflow-x: clip;
+}
+
+.screen__art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(calc(256 * var(--u)), 62vw);
+  height: auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.screen__art--wide {
+  width: min(calc(300 * var(--u)), 80vw);
+  aspect-ratio: 3 / 2;
+}
+.screen__art--center {
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+
+@media (max-width: 640px) {
+  .screen__art--right {
+    mask-image: linear-gradient(#000 35%, transparent 85%);
+  }
+}
+
+.screen__title {
+  position: relative;
+  margin: 0;
+  padding: calc(28 * var(--u)) var(--gutter-r) 0 min(calc(40 * var(--u)), var(--gutter));
+  color: var(--menu-selected);
+  font: 400 calc(48.8 * var(--u)) / 0.922 var(--font-gothic);
+  overflow-wrap: anywhere;
+}
+
+.screen__body {
+  position: relative;
+  padding: calc(49 * var(--u)) var(--gutter-r) 0 var(--gutter);
+}
+
+.screen__back {
+  margin-top: calc(30 * var(--u));
+}
+
+.screen__text {
+  max-width: min(calc(520 * var(--u)), 46em);
+}
+
+.screen__label {
+  margin: 0 0 calc(10 * var(--u));
+  color: var(--menu-selected);
+  font: 400 max(13px, calc(9.2 * var(--u))) / 1.3 var(--font-menu);
+  text-transform: uppercase;
+}
