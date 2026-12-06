@@ -1,102 +1,99 @@
-export type Lang = 'tr' | 'en';
-export type Text = Record<Lang, string>;
-export type Phrase = string | Text;
+export type PlatformId = 'pc' | 'android';
+export type SoundName = 'highlight' | 'select' | 'back' | 'error' | 'noise' | 'start' | 'mission';
+export type ScreenId = 'profile' | 'briefing' | 'experience' | 'stats' | 'links' | 'options';
 
 export const isSet = (value: string | undefined): value is string => !!value && !value.trim().startsWith('[');
 
-export type PlatformId = 'pc' | 'android';
-export type SoundName = 'highlight' | 'select' | 'back' | 'error' | 'noise' | 'start' | 'mission';
-export type ScreenId = 'profile' | 'briefing' | 'experience' | 'stats' | 'projects' | 'stack' | 'links' | 'options';
-
-export type MenuItem = { id: ScreenId; label: Text };
-export type Fact = { label: Text; value: Phrase };
-export type Feature = { icon: string; title: Text; text: Text; stat: { label: Text; value: Phrase } };
-export type Download = {
-  id: PlatformId;
-  title: Text;
-  button: Text;
-  version: string;
-  size: Text;
-  date: Phrase;
-  file: string;
-  url: string;
-  sha256?: string;
-  releases: string;
-  mirror: { label: Text; url: string };
-  requirements: Text[];
-};
-export type Steps = { label: Text; steps: Text[]; notes: Text[] };
-export type Faq = { q: Text; a: Text };
-export type Link = { icon: string; title: Phrase; text: Text; url: string };
-export type ReleaseSection = { title: string; items: string[] };
+export type MenuItem = { id: ScreenId; label: string };
+export type Fact = { label: string; value: string };
+export type Feature = { icon: string; title: string; text: string; stat: { label: string; value: string } };
+export type Link = { icon: string; title: string; text: string; url: string };
 export type Release = {
   version: string;
-  date: Phrase;
+  date: string;
   url: string;
-  note?: Text;
-  items: Record<Lang, string[]>;
-  sections?: Record<Lang, ReleaseSection[]>;
+  note?: string;
+  items: string[];
 };
 
-type Screen = { title: Text; art: string };
+export type GithubFallbackRepo = {
+  name: string;
+  language: string;
+  url: string;
+};
+
+type Screen = { title: string; art: string };
 
 export type Site = {
   version: string;
   siteUrl: string;
-  meta: { title: string; description: Text; ogImage: string };
-  images: { logo: string; logoAndroid: string; menuArt: string; splashArt: string[]; icons: string };
-  ui: Record<
-    | 'mainMenu'
-    | 'back'
-    | 'showMore'
-    | 'showLess'
-    | 'close'
-    | 'prev'
-    | 'next'
-    | 'opensNewTab'
-    | 'helpSelect'
-    | 'helpBack'
-    | 'helpChange',
-    Text
-  >;
-  menu: MenuItem[];
-  splash: { loading: Text; pressKey: Text; tapScreen: Text; tip: Text; tips: Text[] };
-  briefing: Screen & { mission: Text; paragraphs: Text[]; facts: Fact[] };
-  stats: Screen & { items: Feature[] };
-  downloads: Screen & {
-    units: { mb: Text; gb: Text };
-    forYou: Text;
-    version: Text;
-    size: Text;
-    date: Text;
-    file: Text;
-    hash: Phrase;
-    needs: Text;
-    allReleases: Text;
-    sameVersion: Text;
-    banner: { title: Text; text: Text; respect: Text };
-    items: Download[];
+  meta: { title: string; description: string; ogImage: string };
+  images: { logo: string; menuArt: string; splashArt: string[]; icons: string };
+  ui: {
+    mainMenu: string;
+    back: string;
+    showMore: string;
+    showLess: string;
+    opensNewTab: string;
+    helpSelect: string;
+    helpBack: string;
+    helpChange: string;
   };
-  install: Screen & { platform: Text; tabs: Record<PlatformId, Steps> };
-  faq: Screen & { platform: Text; names: Record<PlatformId, Text>; items: Record<PlatformId, Faq[]> };
+  menu: MenuItem[];
+  splash: { loading: string; pressKey: string; tapScreen: string; tip: string; tips: string[] };
+  briefing: Screen & { mission: string; paragraphs: string[]; facts: Fact[] };
+  stats: Screen & { items: Feature[] };
+  profile: Screen & {
+    username: string;
+    openButton: string;
+    nekowebButton: string;
+    nekowebUrl: string;
+    labels: {
+      contributions: string;
+      repos: string;
+      followers: string;
+      following: string;
+      activity: string;
+      recentRepos: string;
+    };
+    banner: { title: string; text: string; respect: string };
+    fallback: {
+      name: string;
+      avatarUrl: string;
+      location: string;
+      publicRepos: number;
+      followers: number;
+      following: number;
+      yearContributions: number;
+      repos: GithubFallbackRepo[];
+    };
+  };
   community: Screen & { items: Link[] };
   changelog: Screen & {
     shown: number;
-    details: Text;
-    platform: Text;
-    names: Record<PlatformId, Text>;
+    details: string;
+    platform: string;
+    names: Record<PlatformId, string>;
     items: Record<PlatformId, Release[]>;
   };
   footer: {
-    disclaimer: Text;
+    disclaimer: string;
     copyright: string;
-    license: Text;
+    license: string;
     licenseUrl: string;
-    credits: Text;
+    credits: string;
     creditsUrl: string;
-    testers: { title: Text; people: { name: string; url: string }[] };
-    siteVersion: Text;
+    testers: { title: string; people: { name: string; url: string }[] };
+    siteVersion: string;
   };
-  settings: Screen & { sound: Text; volume: Text; language: Text; on: Text; off: Text; languages: Record<Lang, string> };
+  settings: Screen & {
+    music: string;
+    musicVolume: string;
+    sound: string;
+    volume: string;
+    on: string;
+    off: string;
+  };
+  music: string;
   sounds: Record<SoundName, string>;
 };

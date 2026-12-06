@@ -1,3 +1,3 @@
-export { useDownload, useRelease, useReleases } from './model/latest';
-export { DownloadButton } from './ui/DownloadButton';
+export { useGithubProfile, type GithubLiveProfile, type ContribDay } from './model/latest';
+export { notifyDownload } from './model/passed';
 export { MissionPassed } from './ui/MissionPassed';

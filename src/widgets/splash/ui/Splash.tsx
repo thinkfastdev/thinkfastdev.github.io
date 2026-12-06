@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { site } from '@/shared/config';
-import { useLang } from '@/shared/lib/i18n';
 import { isTouchOnly, prefersReducedMotion } from '@/shared/lib/platform';
 import { play, unlock } from '@/shared/lib/sfx';
 import './Splash.css';
@@ -9,7 +8,6 @@ const pickOne = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]
 const IGNORED_KEYS = ['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'AltGraph', 'Fn', 'OS'];
 
 export function Splash({ onDone }: { onDone: () => void }) {
-  const { t } = useLang();
   const [art] = useState(() => pickOne(site.images.splashArt));
   const [tip] = useState(() => pickOne(site.splash.tips));
   const [touch] = useState(isTouchOnly);
@@ -33,7 +31,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [art]);
 
   const leave = useCallback(() => {
     if (leaving) return;
@@ -61,17 +59,17 @@ export function Splash({ onDone }: { onDone: () => void }) {
       className={`splash${leaving ? ' is-leaving' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label={t(site.splash.loading)}
+      aria-label={site.splash.loading}
       onClick={leave}
     >
       <img className="splash__art" src={art} alt="" />
       <img className="splash__logo" src={site.images.logo} alt="thinkfast" width={372} height={127} />
       <div className="splash__tip edge">
-        <p className="splash__tip-title">{t(site.splash.tip)}</p>
-        <p className="splash__tip-text">{t(tip)}</p>
+        <p className="splash__tip-title">{site.splash.tip}</p>
+        <p className="splash__tip-text">{tip}</p>
       </div>
       <p className={`splash__press${ready ? ' is-ready' : ''}`} aria-live="polite">
-        {ready ? t(touch ? site.splash.tapScreen : site.splash.pressKey) : t(site.splash.loading)}
+        {ready ? (touch ? site.splash.tapScreen : site.splash.pressKey) : site.splash.loading}
       </p>
       {!ready && (
         <div className="splash__bar" aria-hidden="true">

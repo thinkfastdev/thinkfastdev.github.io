@@ -4,9 +4,7 @@ import { Briefing } from '@/widgets/briefing';
 import { Changelog } from '@/widgets/changelog';
 import { Community } from '@/widgets/community';
 import { Downloads } from '@/widgets/downloads';
-import { Faq } from '@/widgets/faq';
 import { Footer } from '@/widgets/footer';
-import { Install } from '@/widgets/install';
 import { MainMenu } from '@/widgets/main-menu';
 import { Settings } from '@/widgets/settings';
 import { Splash } from '@/widgets/splash';
@@ -21,8 +19,6 @@ const SCREENS: Record<Place, ComponentType<{ os: Os }>> = {
   briefing: Briefing,
   experience: Changelog,
   stats: Stats,
-  projects: Faq,
-  stack: Install,
   links: Community,
   options: Settings,
 };

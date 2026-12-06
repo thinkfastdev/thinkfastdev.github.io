@@ -1,26 +1,24 @@
 import { isSet, site } from '@/shared/config';
-import { useLang } from '@/shared/lib/i18n';
 import { ExternalLink } from '@/shared/ui/ExternalLink';
 import './Footer.css';
 
 export function Footer() {
-  const { t } = useLang();
   const f = site.footer;
   return (
     <footer className="footer edge">
-      <p className="footer__disclaimer">{t(f.disclaimer)}</p>
+      <p className="footer__disclaimer">{f.disclaimer}</p>
       <p>
         {f.copyright}
         {isSet(f.licenseUrl) && (
           <>
             {' · '}
-            <ExternalLink href={f.licenseUrl}>{t(f.license)}</ExternalLink>
+            <ExternalLink href={f.licenseUrl}>{f.license}</ExternalLink>
           </>
         )}
       </p>
-      <p>{isSet(f.creditsUrl) ? <ExternalLink href={f.creditsUrl}>{t(f.credits)}</ExternalLink> : t(f.credits)}</p>
+      <p>{isSet(f.creditsUrl) ? <ExternalLink href={f.creditsUrl}>{f.credits}</ExternalLink> : f.credits}</p>
       <p>
-        {t(f.testers.title)}
+        {f.testers.title}
         {f.testers.people.map((p, i) => (
           <span key={p.url}>
             {' '}
@@ -32,7 +30,7 @@ export function Footer() {
         ))}
       </p>
       <p>
-        {t(f.siteVersion)} {site.version}
+        {f.siteVersion} {site.version}
       </p>
     </footer>
   );

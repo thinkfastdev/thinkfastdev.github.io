@@ -14,13 +14,10 @@ function siteMeta(): Plugin {
     attrs: { [attr]: key, content: esc(content) },
     injectTo: 'head',
   });
-  const links = site.downloads.items
-    .map((d) => `<a href="${esc(d.url)}">${esc(d.button.en)} / ${esc(d.button.tr)}</a>`)
-    .join('<br>');
   const noscript =
     `<div class="noscript"><img src="${esc(site.images.logo)}" alt="thinkfast" width="372" height="127">` +
-    `<p>${esc(description.en)}</p><p lang="tr">${esc(description.tr)}</p><p>${links}</p>` +
-    `<p>This page needs JavaScript. <span lang="tr">Bu sayfa için JavaScript gereklidir.</span></p></div>`;
+    `<p>${esc(description)}</p><p><a href="https://github.com/${esc(site.profile.username)}">GitHub (@${esc(site.profile.username)})</a></p>` +
+    `<p>This page needs JavaScript.</p></div>`;
 
   return {
     name: 'site-meta',
@@ -29,19 +26,18 @@ function siteMeta(): Plugin {
       handler: () => {
         const tags: HtmlTagDescriptor[] = [
           { tag: 'title', children: esc(title), injectTo: 'head' },
-          meta('name', 'description', description.en),
+          meta('name', 'description', description),
           meta('property', 'og:type', 'website'),
           meta('property', 'og:site_name', 'thinkfast'),
           meta('property', 'og:title', title),
-          meta('property', 'og:description', description.en),
+          meta('property', 'og:description', description),
           meta('property', 'og:image', base + ogImage),
           meta('property', 'og:image:width', '1200'),
           meta('property', 'og:image:height', '630'),
           meta('property', 'og:locale', 'en_US'),
-          meta('property', 'og:locale:alternate', 'tr_TR'),
           meta('name', 'twitter:card', 'summary_large_image'),
           meta('name', 'twitter:title', title),
-          meta('name', 'twitter:description', description.en),
+          meta('name', 'twitter:description', description),
           meta('name', 'twitter:image', base + ogImage),
           { tag: 'noscript', children: noscript, injectTo: 'body-prepend' },
         ];
@@ -79,10 +75,10 @@ function contentPolicy(): Plugin {
     "default-src 'none'",
     "script-src 'self'",
     "style-src 'self'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://avatars.githubusercontent.com",
     "font-src 'self' data:",
     "media-src 'self' blob:",
-    "connect-src 'self'",
+    "connect-src 'self' https://api.github.com https://github-contributions-api.jogruber.de",
     "base-uri 'none'",
     "form-action 'none'",
   ].join('; ');

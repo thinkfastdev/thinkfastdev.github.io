@@ -1,13 +1,19 @@
 import { useEffect } from 'react';
 import { LandingPage } from '@/pages/landing';
 import { site } from '@/shared/config';
-import { useLang } from '@/shared/lib/i18n';
+import { unlock } from '@/shared/lib/sfx';
 
 export function App() {
-  const { lang, t } = useLang();
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t(site.meta.description));
-  }, [lang, t]);
+    document.documentElement.lang = 'en';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', site.meta.description);
+    const onFirstGesture = () => unlock();
+    window.addEventListener('pointerdown', onFirstGesture, { once: true });
+    window.addEventListener('keydown', onFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+  }, []);
   return <LandingPage />;
 }

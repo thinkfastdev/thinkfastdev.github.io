@@ -1,15 +1,12 @@
 import { useState, type KeyboardEvent } from 'react';
 import { ReleaseCard } from '@/entities/release';
 import { site, type PlatformId } from '@/shared/config';
-import { formatDate } from '@/shared/lib/format';
-import { useLang } from '@/shared/lib/i18n';
 import type { Os } from '@/shared/lib/platform';
 import { play } from '@/shared/lib/sfx';
 import { Screen } from '@/shared/ui/Screen';
 import './Changelog.css';
 
 export function Changelog(_props: { os: Os }) {
-  const { t, lang } = useLang();
   const c = site.changelog;
   const [tab, setTab] = useState<PlatformId>('pc');
   const [all, setAll] = useState(true);
@@ -28,7 +25,7 @@ export function Changelog(_props: { os: Os }) {
     flip();
   };
   return (
-    <Screen title={t(c.title)} art={c.art}>
+    <Screen title={c.title} art={c.art}>
       <button
         type="button"
         className="mi mi--row"
@@ -37,13 +34,12 @@ export function Changelog(_props: { os: Os }) {
         onClick={flip}
         onKeyDown={onKeyDown}
       >
-        <span className="mi__label">{t(c.platform)}</span>
-        <span className="mi__value">{t(c.names[tab])}</span>
+        <span className="mi__label">{c.platform}</span>
+        <span className="mi__value">{c.names[tab]}</span>
       </button>
       <ul id="releases" className="slots" role="list">
         {shown.map((release, i) => {
           const on = open === release.version;
-          const dateStr = t(release.date);
           return (
             <li key={release.version}>
               <button
@@ -57,7 +53,7 @@ export function Changelog(_props: { os: Os }) {
                 <span className="mi__label">
                   {i + 1}: {release.version}
                 </span>
-                <span className="mi__value">{formatDate(dateStr, lang)}</span>
+                <span className="mi__value">{release.date}</span>
               </button>
               <div id={`release-${i}`} hidden={!on}>
                 <ReleaseCard release={release} />
@@ -74,7 +70,7 @@ export function Changelog(_props: { os: Os }) {
           data-sound={all ? 'back' : 'select'}
           onClick={() => setAll(!all)}
         >
-          <span className="mi__label">{t(all ? site.ui.showLess : site.ui.showMore)}</span>
+          <span className="mi__label">{all ? site.ui.showLess : site.ui.showMore}</span>
         </button>
       )}
     </Screen>

@@ -1,22 +1,15 @@
 import type { KeyboardEvent, MouseEvent } from 'react';
 import { site } from '@/shared/config';
-import { useLang } from '@/shared/lib/i18n';
-import { play, setEnabled, setVolume, useSound } from '@/shared/lib/sfx';
+import { play, setEnabled, setMusicEnabled, setMusicVolume, setVolume, useMusic, useSound } from '@/shared/lib/sfx';
 import './SoundOptions.css';
 
 const BARS = 16;
 
-export function SoundOption() {
-  const { t } = useLang();
-  const { enabled } = useSound();
-  const flip = () => {
-    setEnabled(!enabled);
-    if (!enabled) play('select');
-  };
+function ToggleRow({ label, enabled, onFlip }: { label: string; enabled: boolean; onFlip: () => void }) {
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
-    flip();
+    onFlip();
   };
   return (
     <button
@@ -25,24 +18,32 @@ export function SoundOption() {
       data-help="change"
       data-sound="none"
       aria-pressed={enabled}
-      onClick={flip}
+      onClick={onFlip}
       onKeyDown={onKeyDown}
     >
-      <span className="mi__label">{t(site.settings.sound)}</span>
-      <span className="mi__value">{t(enabled ? site.settings.on : site.settings.off)}</span>
+      <span className="mi__label">{label}</span>
+      <span className="mi__value">{enabled ? site.settings.on : site.settings.off}</span>
     </button>
   );
 }
 
-export function VolumeOption() {
-  const { t } = useLang();
-  const { volume } = useSound();
-  const level = Math.round(volume * BARS);
+function BarSlider({
+  label,
+  value,
+  onChange,
+  previewSound,
+}: {
+  label: string;
+  value: number;
+  onChange: (next: number) => void;
+  previewSound?: boolean;
+}) {
+  const level = Math.round(value * BARS);
   const set = (next: number) => {
     const bars = Math.min(BARS, Math.max(0, next));
     if (bars === level) return;
-    setVolume(bars / BARS);
-    play('noise');
+    onChange(bars / BARS);
+    if (previewSound) play('noise');
   };
   const onKeyDown = (e: KeyboardEvent) => {
     const by = { ArrowLeft: -1, ArrowRight: 1, PageDown: -4, PageUp: 4 }[e.key];
@@ -63,7 +64,7 @@ export function VolumeOption() {
       tabIndex={0}
       data-help="change"
       data-sound="none"
-      aria-label={t(site.settings.volume)}
+      aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round((level / BARS) * 100)}
@@ -71,7 +72,7 @@ export function VolumeOption() {
       onKeyDown={onKeyDown}
       onClick={onClick}
     >
-      <span className="mi__label">{t(site.settings.volume)}</span>
+      <span className="mi__label">{label}</span>
       <span className="bars" aria-hidden="true">
         {Array.from({ length: BARS }, (_, i) => (
           <i key={i} className={i < level ? 'is-on' : ''} style={{ height: `${((4 * (BARS - i) + 20 * i) / BARS / 20) * 100}%` }} />
@@ -79,4 +80,51 @@ export function VolumeOption() {
       </span>
     </div>
   );
+}
+
+export function MusicOption() {
+  const { enabled } = useMusic();
+  return (
+    <ToggleRow
+      label={site.settings.music}
+      enabled={enabled}
+      onFlip={() => {
+        setMusicEnabled(!enabled);
+        play('select');
+      }}
+    />
+  );
+}
+
+export function MusicVolumeOption() {
+  const { volume } = useMusic();
+  return (
+    <BarSlider
+      label={site.settings.musicVolume}
+      value={volume}
+      onChange={(next) => {
+        if (next > 0) setMusicEnabled(true);
+        setMusicVolume(next);
+      }}
+    />
+  );
+}
+
+export function SoundOption() {
+  const { enabled } = useSound();
+  return (
+    <ToggleRow
+      label={site.settings.sound}
+      enabled={enabled}
+      onFlip={() => {
+        setEnabled(!enabled);
+        if (!enabled) play('select');
+      }}
+    />
+  );
+}
+
+export function VolumeOption() {
+  const { volume } = useSound();
+  return <BarSlider label={site.settings.volume} value={volume} onChange={setVolume} previewSound />;
 }

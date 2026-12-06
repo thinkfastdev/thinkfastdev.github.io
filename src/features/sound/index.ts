@@ -1,1 +1,1 @@
-export { SoundOption, VolumeOption } from './ui/SoundOptions';
+export { MusicOption, MusicVolumeOption, SoundOption, VolumeOption } from './ui/SoundOptions';
